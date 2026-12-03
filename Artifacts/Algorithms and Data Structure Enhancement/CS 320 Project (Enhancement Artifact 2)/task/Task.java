@@ -1,0 +1,83 @@
+/*
+ * Name: Nicholas Marketta
+ * Date: May 27, 2025 (Updated: 11/14/2026)
+ * Purpose: For creating and storing task information, specifically
+ * Task ID, name and description
+ */
+package task;
+
+public class Task {
+	private final String taskID;
+	private String taskName;
+	private String description;
+
+	//Constants for maximum character lengths
+	private static final int maxTaskIDLength = 10;
+	private static final int maxTaskNameLength = 20;
+	private static final int maxDescriptionLength = 50;
+	
+	//Constructor for storing task information
+	public Task (String taskID, String taskName, String description) {
+		 
+		this.taskID = validateTaskID(taskID);
+		this.taskName = validateTaskName(taskName);
+		this.description = validateDescription(description);
+	}
+
+	//Task ID validation method
+	private String validateTaskID(String taskID) {
+		//Ensures task ID is not null and remains within 10 character maximum
+		if (taskID == null || taskID.isBlank() || taskID.length() > maxTaskIDLength) {
+			throw new IllegalArgumentException("Invalid Task ID");
+		}
+		return taskID;
+	}
+	
+	//Task name validation method
+	private String validateTaskName(String taskName) {
+		//Ensures task name is not null
+		if (taskName == null || taskName.isBlank()) {
+			throw new IllegalArgumentException("Task name can not be blank");
+		}
+		//To prevent task name from exceeding 20 characters
+		if (taskName.length() > maxTaskNameLength) {
+			throw new IllegalArgumentException("Task name must be " + maxTaskNameLength + " characters or less");
+		}
+		return taskName;
+	}
+	
+	//Description validation method
+	private String validateDescription(String description) {
+		//Ensures description is not null
+		if (description == null || description.isBlank()) {
+			throw new IllegalArgumentException("Description can not be left blank");
+		}
+		//To prevent description from exceeding 50 characters
+		if (description.length() > maxDescriptionLength) {
+			throw new IllegalArgumentException("Description must be " + maxDescriptionLength + " characters or less");
+		}
+		return description;
+	}
+	
+	//Accessors
+	public String getTaskID() {
+		return taskID;
+	}
+	
+	public String getTaskName() {
+		return taskName;
+	}
+	
+	public String getDescription() {
+		return description;
+	}
+	
+	//Mutators
+	public void setTaskName(String taskName) {
+		this.taskName = validateTaskName(taskName);
+	}
+	
+	public void setDescription(String description) {
+		this.description = validateDescription(description);
+	}
+}
